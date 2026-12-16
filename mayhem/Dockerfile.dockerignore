@@ -1,0 +1,5 @@
+# Build outputs from a local build of the checkout; the image rebuilds them with mayhem/build.sh.
+# .git stays in the context: the image must carry the full history.
+/build
+/hcc
+/ctrf-report.json

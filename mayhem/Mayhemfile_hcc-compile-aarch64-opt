@@ -1,0 +1,10 @@
+project: savantenvs/holyc-lang
+target: hcc-compile-aarch64-opt
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/hcc-compile-aarch64-opt/testsuite
+cmds:
+  - cmd: /mayhem/build/fuzz/hcc-input -O --target=aarch64-apple-darwin -c -o /dev/null @@
+    timeout: 10
+    env:
+      MFUZZ_COMPAT_LEVEL: '1'

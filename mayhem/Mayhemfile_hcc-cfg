@@ -1,0 +1,10 @@
+project: savantenvs/holyc-lang
+target: hcc-cfg
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/hcc-cfg/testsuite
+cmds:
+  - cmd: /mayhem/build/fuzz/hcc-input -cfg @@
+    timeout: 10
+    env:
+      MFUZZ_COMPAT_LEVEL: '1'
